@@ -1,0 +1,93 @@
+Bạn là một chuyên gia Game Designer, Illustrator (SVG/Canvas) và Senior Full-Stack Frontend Developer. Hãy lập trình một ứng dụng web trò chơi học tập tương tác thời gian thực hoàn chỉnh trong **1 file HTML duy nhất** (nhúng sẵn CSS, JS, sử dụng Tailwind CSS qua CDN, Firebase Realtime Database/Firestore qua CDN để đồng bộ nhiều người chơi theo thời gian thực, và thư viện QRCode.js qua CDN để tạo mã QR tham gia lớp học).
+
+### 1. KIẾN TRÚC 2 VAI TRÒ & KẾT NỐI MÃ QR THỜI GIAN THỰC
+Ứng dụng hoạt động mượt mà cho cả lớp học cùng tham gia đồng thời qua điện thoại thông qua **Firebase** (hãy tích hợp cấu hình Firebase chuẩn và có sẵn cơ chế nhập/lưu `firebaseConfig` trên giao diện Host nếu cần, đồng thời hỗ trợ chế độ Demo/Local Sync đa tab để giảng viên test ngay lập tức mà không lỗi):
+- **Màn hình Chào (Landing):** Cho phép chọn **[Tôi là Giảng viên - Tạo Phòng]** hoặc **[Tôi là Sinh viên - Tham gia]** (tự động nhận diện nếu sinh viên mở link có tham số `?room=XXXXXX` từ việc quét mã QR).
+- **Màn hình Giảng viên (Host Screen - Chiếu trên lớp):**
+  - Tự động sinh **Mã phòng 6 ký tự** và hiển thị **Mã QR kích thước lớn** ngay trên màn hình kèm số lượng sinh viên đang kết nối trực tiếp (hiển thị avatar hoạt hình của từng sinh viên vừa vào phòng).
+  - Nút **[Bắt đầu Game]**, điều khiển chuyển chặng hoặc kết thúc sớm, theo dõi tiến độ nộp bài theo thời gian thực.
+  - Hiển thị **Bục Vinh Danh & Bảng Xếp Hạng** khi kết thúc.
+- **Màn hình Sinh viên (Student Screen - Mobile-First):**
+  - Nhập **Họ và tên** + **Mã số sinh viên (MSSV)** và chọn 1 trong 4 nhân vật hoạt hình trước khi vào phòng chờ.
+  - Màn hình chờ sinh động ("Đang chờ giảng viên bắt đầu...") với nhân vật nhún nhảy.
+
+### 2. NHÂN VẬT HOẠT HÌNH & NGHỆ THUẬT THỊ GIÁC (ANIMATED SVG)
+- Thiết kế **4 nhân vật hoạt hình nguyên bản bằng Custom SVG** (tuyệt đối không dùng link ảnh ngoài):
+  1. **Mèo Lập Trình (Code Cat):** Đeo kính công nghệ, tai vểnh.
+  2. **Cáo Thông Thái (Prompt Fox):** Đuôi phát sáng năng lượng số.
+  3. **Robot Mini (Bot-AI):** Màn hình mặt biểu cảm LED.
+  4. **Phi Hành Gia Số (Cyber Astro):** Mũ bảo hiểm kính phản quang.
+- **Chuyển động & Biểu cảm (CSS Keyframes):**
+  - *Trạng thái chờ (Idle):* Nhún nhảy nhẹ nhàng, chớp mắt.
+  - *Trạng thái tấn công / Đúng (Attack/Happy):* Nhảy cẫng lên, bắn tia năng lượng ánh sáng vào "Quái vật Sai Lệch AI (Hallucination Monster)" trên màn hình.
+  - *Trạng thái bị thương / Sai (Hurt/Dizzy):* Rung lắc, mắt xoáy chóng mặt.
+- **Bối cảnh (Background):** Phòng Lab Tương Lai / Đấu trường Công nghệ số tươi sáng, chiều sâu parallax nhẹ, tương phản cao rõ nét trên cả điện thoại và máy chiếu.
+
+### 3. CƠ CHẾ GAME 2 CHẶNG ĐẶC THÙ
+- **Chặng 1: Phá Khiên Bug AI (Câu 1 đến Câu 3 - Trắc nghiệm nhanh):**
+  - **Chỉ hiển thị 4 nút bấm lớn A, B, C, D** (tuyệt đối KHÔNG hiển thị lại nội dung câu hỏi hay nội dung các đáp án trên màn hình sinh viên, vì sinh viên sẽ đọc đề trên slide của giảng viên và chỉ bấm chọn A, B, C hoặc D trên điện thoại).
+  - Bấm chọn xong tự động khóa đáp án (hoặc có nút Xác nhận nhanh) và chuyển ngay sang câu tiếp theo.
+  - **Bộ đếm thời gian chính xác đến mili-giây (`performance.now()`):** Bắt đầu tính từ lúc Chặng 1 khởi động cho đến khi sinh viên hoàn thành xong Câu 3. Thanh thời gian trực quan đổi màu cảnh báo khi sắp hết giờ.
+- **Chặng 2: Studio Giải Cứu Ấn Phẩm (Câu 4 và Câu 5 - Tự luận đoạn văn):**
+  - Sau khi xong 3 câu trắc nghiệm, sinh viên bước sang Chặng 2 gồm 2 câu hỏi mở (Câu 4 và Câu 5 - chỉ hiển thị số thứ tự "Câu 4", "Câu 5" và ô nhập liệu, hoặc tiêu đề ngắn gọn "Nhập câu trả lời Câu 4" / "Nhập câu trả lời Câu 5").
+  - Cung cấp khung nhập đoạn văn (`textarea` rộng rãi, đếm số ký tự, hỗ trợ gõ tiếng Việt mượt mà trên mobile) và nút **[Gửi bài hoàn tất]**.
+  - Lưu đồng thời: Kết quả 3 câu trắc nghiệm (số câu đúng, chi tiết A/B/C/D từng câu), **Tổng thời gian hoàn thành 3 câu trắc nghiệm (tính bằng giây, lấy 2 chữ số thập phân)**, và nội dung 2 đoạn văn trả lời của Câu 4 & Câu 5.
+
+### 4. LOGIC VINH DANH & BẢNG XẾP HẠNG ĐẶC BIỆT (YÊU CẦU CỐT LÕI)
+Khi kết thúc game, màn hình Giảng viên (và đồng bộ kết quả về máy Sinh viên) hiển thị **Sân Khấu Vinh Danh** với hiệu ứng pháo giấy (Confetti) và nhạc Fanfare, sắp xếp theo quy tắc nghiêm ngặt sau:
+1. **Điều kiện ưu tiên hàng đầu:** Chỉ những sinh viên **trả lời ĐÚNG CẢ 3 CÂU TRẮC NGHIỆM (3/3)** mới được xét vào nhóm Vinh Danh Tốc Độ, sắp xếp theo **thời gian hoàn thành 3 câu trắc nghiệm từ nhanh nhất đến chậm hơn**.
+2. **Bố cục hiển thị Bục Vinh Danh 3 Tầng (1 - 2 - 3):**
+   - **Tầng 1 (Vị trí cao nhất - Trung tâm, Huy chương Vàng & Vương miện):** **1 Sinh viên duy nhất** trả lời đúng 3/3 câu và có thời gian nhanh nhất. Hiển thị Avatar SVG phóng to, Họ tên, MSSV, Thời gian (ví dụ: `08.45s`).
+   - **Tầng 2 (Hàng thứ hai - Huy chương Bạc):** **2 Sinh viên tiếp theo** (Hạng 2 và Hạng 3) xếp từ cao xuống thấp (nhanh hơn đứng trước).
+   - **Tầng 3 (Hàng thứ ba - Huy chương Đồng):** **3 Sinh viên tiếp theo** (Hạng 4, Hạng 5 và Hạng 6) xếp từ cao xuống thấp.
+   - *(Nếu lớp có ít hơn 6 người đạt 3/3, hiển thị đủ số người đạt 3/3 vào các vị trí tương ứng từ trên xuống dưới; các vị trí còn trống hiển thị "Chưa có ứng viên đạt 3/3").*
+3. **Bảng Tổng Hợp Toàn Lớp & Chấm Tự Luận (Dành cho Giảng viên):**
+   - Bên dưới Bục Vinh Danh, có tab **[Danh sách toàn lớp]** hiển thị toàn bộ sinh viên tham gia, số câu trắc nghiệm đúng, thời gian hoàn thành.
+   - Có tab **[Bài làm tự luận Câu 4 & 5]** dạng thẻ trực quan, cho phép giảng viên bấm phóng to từng đoạn văn của sinh viên (đặc biệt là Top 6 hoặc bất kỳ sinh viên nào) để chiếu lên màn hình lớp nhận xét và chấm điểm cộng.
+   - Nút **[Xuất báo cáo Excel (CSV UTF-8 BOM)]** xuất đầy đủ: Hạng, Họ tên, MSSV, Đáp án Câu 1-2-3, Số câu đúng TN, Thời gian TN (giây), Nội dung trả lời Câu 4, Nội dung trả lời Câu 5.
+
+### 5. GIAO DIỆN (UI/UX) & HỆ THỐNG ÂM THANH (WEB AUDIO API)
+- **UI/UX:** Phong cách game giáo dục hiện đại (nút bấm 3D nổi khối kiểu Kahoot/Duolingo với 4 màu đặc trưng cho A - Đỏ/Cam, B - Xanh dương, C - Vàng/Hổ phách, D - Xanh ngọc), bo tròn mềm mại, nút cao tối thiểu `56px` trên điện thoại, không cuộn ngang.
+- **Âm thanh (100% Web Audio API - Không dùng link MP3 ngoài):** Tổng hợp bằng JavaScript các hiệu ứng: nhạc nền sảnh chờ vui nhộn (có nút Bật/Tắt tiếng), tiếng click nút 3D, tiếng tung chiêu/tiếng ding khi nộp đáp án, tiếng đếm ngược, và nhạc chiến thắng Fanfare khi mở Bục Vinh Danh.
+
+### 6. DỮ LIỆU ĐÁP ÁN & CÂU HỎI TÍCH HỢP SẴN (JSON)
+Nhúng trực tiếp cấu trúc dữ liệu chuẩn sau vào mã nguồn để hệ thống tự động chấm điểm chính xác 3 câu đầu và gắn nhãn 2 câu sau:
+
+```json
+{
+  "gameTitle": "AI Prompt Arena: Thử Thách Đạo Đức & Kỹ Thuật Prompt",
+  "mcqQuestions": [
+    {
+      "id": 1,
+      "label": "Câu 1",
+      "correctAnswer": "C",
+      "referenceText": "Nguyên tắc quan trọng nhất để tránh sai lệch khi dùng AI thiết kế ấn phẩm học thuật: Luôn kiểm chứng lại thông tin."
+    },
+    {
+      "id": 2,
+      "label": "Câu 2",
+      "correctAnswer": "C",
+      "referenceText": "Một câu lệnh được đánh giá là hiệu quả khi: Giúp AI hiểu đúng nhiệm vụ, có đủ bối cảnh, ràng buộc rõ ràng và đáp ứng mục tiêu."
+    },
+    {
+      "id": 3,
+      "label": "Câu 3",
+      "correctAnswer": "A",
+      "referenceText": "Trình tự đúng của vòng lặp cải thiện kết quả: Viết prompt -> Nhận kết quả từ AI -> Đánh giá kết quả -> Phát hiện điểm chưa đạt -> Cải thiện prompt -> Kết quả tốt."
+    }
+  ],
+  "essayQuestions": [
+    {
+      "id": 4,
+      "label": "Câu 4",
+      "promptHint": "Nhập đoạn văn prompt phản hồi ngắn để yêu cầu AI sửa lỗi slogan sai và bổ sung địa chỉ cơ sở Hà Nội...",
+      "referenceText": "Bản thiết kế có lỗi slogan sai và thiếu địa chỉ cơ sở Hà Nội. Hãy viết một prompt phản hồi ngắn để yêu cầu AI sửa lỗi."
+    },
+    {
+      "id": 5,
+      "label": "Câu 5",
+      "promptHint": "Nhập đoạn văn câu trả lời của bạn về người chịu trách nhiệm cuối cùng...",
+      "referenceText": "Ai chịu trách nhiệm cuối cùng nếu poster tuyển sinh bị sai số hotline hoặc dùng nhầm ảnh trường khác?"
+    }
+  ]
+}

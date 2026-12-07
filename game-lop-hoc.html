@@ -119,7 +119,7 @@
             AI Quest Studio
           </div>
           <div class="text-[11px] text-emerald-300 font-medium">
-            Kho câu hỏi mở • Danh sách lớp • QR & Excel CSV
+            Hiển thị câu hỏi trên cả màn hình GV & điện thoại SV
           </div>
         </div>
       </button>
@@ -144,11 +144,11 @@
           <span class="inline-block px-3.5 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-extrabold uppercase tracking-wider">
             Game Tương Tác Cả Lớp • Quét QR
           </span>
-          <h1 id="landing-game-title" class="text-2xl sm:text-4xl font-black text-slate-900 leading-tight">
+          <h1 class="text-2xl sm:text-4xl font-black text-slate-900 leading-tight">
             AI Quest Studio: Thử Thách Lớp Học & Kho Câu Hỏi Mở
           </h1>
           <p class="text-slate-600 text-sm sm:text-base">
-            Hỗ trợ thêm không giới hạn câu hỏi (trắc nghiệm A/B/C/D & tự luận đoạn văn), quản lý danh sách lớp, tự lưu nháp, tải file Excel (.CSV) và vinh danh Top 1 → Top 2-3 → Top 4-6!
+            Nội dung câu hỏi hiển thị rõ trên cả màn hình Giảng viên và điện thoại Sinh viên • Thêm không giới hạn câu hỏi • Tải file Excel (.CSV) & Vinh danh Top 1 → Top 2-3 → Top 4-6!
           </p>
         </div>
 
@@ -162,7 +162,6 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mt-6">
-          <!-- Host Card -->
           <div class="rounded-2xl border-2 border-indigo-200 bg-gradient-to-br from-indigo-50 to-sky-50 p-5 sm:p-6 flex flex-col justify-between shadow-sm">
             <div>
               <div class="flex items-center gap-3 mb-3">
@@ -171,12 +170,12 @@
                 </div>
                 <div>
                   <h2 class="text-lg sm:text-xl font-extrabold text-indigo-950">Tôi là Giảng viên</h2>
-                  <p class="text-xs sm:text-sm text-indigo-700">Quản lý lớp, thêm câu hỏi không giới hạn, QR & Vinh danh</p>
+                  <p class="text-xs sm:text-sm text-indigo-700">Chiếu câu hỏi lớn, quản lý lớp, thêm câu hỏi & vinh danh</p>
                 </div>
               </div>
               <ul class="text-xs sm:text-sm text-slate-700 space-y-1.5 mb-5">
+                <li>• Có chế độ chiếu từng câu hỏi cỡ chữ lớn trên màn hình Giảng viên</li>
                 <li>• Thêm/sửa/xóa không giới hạn câu hỏi trắc nghiệm & tự luận</li>
-                <li>• Quản lý danh sách lớp học (MSSV - Họ tên, không gọi trùng)</li>
                 <li>• Dán mã kết quả từ file Excel/tin nhắn, vinh danh & xuất CSV</li>
               </ul>
             </div>
@@ -185,7 +184,6 @@
             </button>
           </div>
 
-          <!-- Student Card -->
           <div class="rounded-2xl border-2 border-teal-200 bg-gradient-to-br from-emerald-50 to-teal-50 p-5 sm:p-6 flex flex-col justify-between shadow-sm">
             <div>
               <div class="flex items-center gap-3 mb-3">
@@ -194,7 +192,7 @@
                 </div>
                 <div>
                   <h2 class="text-lg sm:text-xl font-extrabold text-teal-950">Tôi là Sinh viên</h2>
-                  <p class="text-xs sm:text-sm text-teal-700">Quét QR / nhập mã phòng, chọn nhân vật & làm bài</p>
+                  <p class="text-xs sm:text-sm text-teal-700">Xem câu hỏi ngay trên điện thoại, chọn nhân vật & làm bài</p>
                 </div>
               </div>
               <div class="space-y-3 mb-4">
@@ -211,7 +209,6 @@
           </div>
         </div>
 
-        <!-- Character Preview Strip -->
         <div class="mt-7 pt-5 border-t border-slate-200">
           <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 text-center">
             4 Nhân Vật Hoạt Hình Đồng Hành Cùng Sinh Viên
@@ -221,7 +218,7 @@
       </div>
     </section>
 
-    <!-- ==================== 2. HOST LOBBY, CLASS LIST, UNLIMITED QUESTIONS & AGGREGATOR ==================== -->
+    <!-- ==================== 2. HOST LOBBY, STAGE PROJECTOR, CLASS LIST & QUESTIONS ==================== -->
     <section id="view-host" class="hidden space-y-5">
       <div class="rounded-3xl bg-white/95 backdrop-blur shadow-2xl p-4 sm:p-6 border border-white/50 space-y-6">
         <!-- Top Host Controls -->
@@ -237,6 +234,9 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
+            <button onclick="toggleStageProjector()" class="btn-3d px-4 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-sm sm:text-base shadow-[0_4px_0_#3730a3]">
+              🖥️ Chiếu Câu Hỏi Lớn
+            </button>
             <button onclick="hostFinishGame()" class="btn-3d px-4 py-3 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm sm:text-base shadow-[0_4px_0_#b45309]">
               🏆 Vinh Danh Ngay
             </button>
@@ -244,6 +244,26 @@
               Xóa bảng điểm phòng
             </button>
           </div>
+        </div>
+
+        <!-- Classroom Question Projector Box (Shown on Host Screen for the whole class) -->
+        <div id="host-question-projector" class="rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white p-5 sm:p-7 border-2 border-amber-400/60 shadow-xl space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="proj-q-badge" class="px-3.5 py-1 rounded-full bg-amber-400 text-slate-950 text-xs sm:text-sm font-black">
+              MÀN HÌNH CHIẾU CÂU HỎI • CÂU 1 / 5
+            </span>
+            <div class="flex items-center gap-2">
+              <button onclick="changeProjectedQuestion(-1)" class="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-extrabold text-xs sm:text-sm">
+                ← Câu trước
+              </button>
+              <button onclick="changeProjectedQuestion(1)" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm">
+                Câu tiếp theo →
+              </button>
+            </div>
+          </div>
+
+          <div id="proj-q-prompt" class="text-lg sm:text-2xl font-extrabold leading-snug text-white"></div>
+          <div id="proj-q-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm sm:text-base font-bold"></div>
         </div>
 
         <!-- QR + Result Code Collector -->
@@ -275,7 +295,6 @@
               <div id="host-players-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 max-h-44 overflow-y-auto pr-1"></div>
             </div>
 
-            <!-- Paste Student Result Codes (from Excel or Chat) -->
             <div class="rounded-2xl bg-white border-2 border-indigo-100 p-3.5 space-y-2">
               <label for="host-import-codes" class="text-xs font-extrabold text-indigo-950 block">
                 📥 Dán Mã Kết Quả (mở file Excel của sinh viên copy mã, hoặc dán nhiều mã cách nhau bởi dấu xuống dòng / khoảng trắng)
@@ -355,7 +374,7 @@
                   ❓ Kho Câu Hỏi (Không Giới Hạn Số Lượng)
                 </h3>
                 <p class="text-xs text-slate-500">
-                  Thêm bao nhiêu câu trắc nghiệm A/B/C/D hoặc câu tự luận đoạn văn tùy ý.
+                  Nhập đầy đủ nội dung câu hỏi và các phương án để hiển thị cho cả Giảng viên và Sinh viên.
                 </p>
               </div>
               <button onclick="restoreSampleQuestions()" class="px-3 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs">
@@ -374,7 +393,7 @@
                 </div>
                 <div>
                   <label class="block text-[11px] font-bold text-slate-600 mb-1">Loại câu hỏi</label>
-                  <select id="new-q-type" onchange="toggleNewQAnswerField()"
+                  <select id="new-q-type" onchange="toggleNewQFields()"
                     class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-bold bg-white">
                     <option value="mcq">Trắc nghiệm (A / B / C / D)</option>
                     <option value="essay">Tự luận (Đoạn văn)</option>
@@ -392,9 +411,16 @@
               </div>
 
               <div>
-                <label class="block text-[11px] font-bold text-slate-600 mb-1">Ghi chú / Gợi ý ngắn gọn</label>
-                <input id="new-q-note" type="text" placeholder="VD: Ghi chú đáp án cho giảng viên hoặc gợi ý đoạn văn cho sinh viên..."
-                  class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Nội dung câu hỏi (hiển thị cho sinh viên)</label>
+                <textarea id="new-q-prompt" rows="2" placeholder="Nhập nội dung câu hỏi..."
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold"></textarea>
+              </div>
+
+              <div id="new-q-options-wrap" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <input id="new-q-opt-a" type="text" placeholder="Đáp án A..." class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs" />
+                <input id="new-q-opt-b" type="text" placeholder="Đáp án B..." class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs" />
+                <input id="new-q-opt-c" type="text" placeholder="Đáp án C..." class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs" />
+                <input id="new-q-opt-d" type="text" placeholder="Đáp án D..." class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs" />
               </div>
 
               <button onclick="addQuestionItem()" class="btn-3d w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-xs sm:text-sm">
@@ -402,7 +428,6 @@
               </button>
             </div>
 
-            <!-- Question List -->
             <div id="questions-list-container" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
           </div>
         </div>
@@ -450,10 +475,9 @@
       </div>
     </section>
 
-    <!-- ==================== 4. STUDENT GAMEPLAY ==================== -->
+    <!-- ==================== 4. STUDENT GAMEPLAY (SHOWS FULL QUESTION ON PHONE) ==================== -->
     <section id="view-student-play" class="hidden max-w-2xl mx-auto">
       <div id="play-card" class="rounded-3xl bg-white/95 backdrop-blur shadow-2xl p-4 sm:p-6 border border-white/60 space-y-5">
-        <!-- Header HUD -->
         <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-200">
           <div class="flex items-center gap-2.5">
             <div id="play-avatar-box" class="w-14 h-14 shrink-0"></div>
@@ -476,42 +500,43 @@
           </div>
         </div>
 
-        <!-- MCQ Panel -->
+        <!-- MCQ Panel with Full Question & Options on Student Phone -->
         <div id="stage-mcq-panel" class="space-y-4">
-          <div class="rounded-2xl bg-slate-900 text-white p-4 sm:p-5 flex items-center justify-between gap-4">
-            <div>
-              <div id="mcq-question-num" class="text-xs font-extrabold uppercase tracking-wider text-amber-300">Câu 1 • Trắc nghiệm</div>
-              <div class="text-base sm:text-lg font-extrabold mt-0.5">Nhìn đề trên màn hình lớp & chọn đáp án:</div>
+          <div class="rounded-2xl bg-slate-900 text-white p-4 sm:p-5 space-y-3">
+            <div class="flex items-center justify-between gap-3">
+              <span id="mcq-question-num" class="text-xs font-extrabold uppercase tracking-wider text-amber-300">Câu 1 • Trắc nghiệm</span>
+              <div id="mcq-monster" class="w-14 h-14 shrink-0 anim-idle"></div>
             </div>
-            <div id="mcq-monster" class="w-16 h-16 shrink-0 anim-idle"></div>
+            <div id="stu-mcq-prompt" class="text-base sm:text-lg font-extrabold leading-snug text-white"></div>
+            <div id="stu-mcq-options-text" class="space-y-1.5 text-xs sm:text-sm text-slate-200 bg-white/10 rounded-xl p-3"></div>
           </div>
 
           <div id="mcq-feedback" class="hidden rounded-2xl px-4 py-2.5 text-sm font-extrabold text-center"></div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
-            <button onclick="selectMCQ('A')" class="mcq-btn btn-3d choice-a min-h-[68px] rounded-2xl text-white font-black text-2xl sm:text-3xl flex items-center justify-center gap-3 px-5">
+          <div class="grid grid-cols-2 gap-3 pt-1">
+            <button onclick="selectMCQ('A')" class="mcq-btn btn-3d choice-a min-h-[60px] rounded-2xl text-white font-black text-xl sm:text-2xl flex items-center justify-center gap-2 px-4">
               <span>A</span>
             </button>
-            <button onclick="selectMCQ('B')" class="mcq-btn btn-3d choice-b min-h-[68px] rounded-2xl text-white font-black text-2xl sm:text-3xl flex items-center justify-center gap-3 px-5">
+            <button onclick="selectMCQ('B')" class="mcq-btn btn-3d choice-b min-h-[60px] rounded-2xl text-white font-black text-xl sm:text-2xl flex items-center justify-center gap-2 px-4">
               <span>B</span>
             </button>
-            <button onclick="selectMCQ('C')" class="mcq-btn btn-3d choice-c min-h-[68px] rounded-2xl text-white font-black text-2xl sm:text-3xl flex items-center justify-center gap-3 px-5">
+            <button onclick="selectMCQ('C')" class="mcq-btn btn-3d choice-c min-h-[60px] rounded-2xl text-white font-black text-xl sm:text-2xl flex items-center justify-center gap-2 px-4">
               <span>C</span>
             </button>
-            <button onclick="selectMCQ('D')" class="mcq-btn btn-3d choice-d min-h-[68px] rounded-2xl text-white font-black text-2xl sm:text-3xl flex items-center justify-center gap-3 px-5">
+            <button onclick="selectMCQ('D')" class="mcq-btn btn-3d choice-d min-h-[60px] rounded-2xl text-white font-black text-xl sm:text-2xl flex items-center justify-center gap-2 px-4">
               <span>D</span>
             </button>
           </div>
         </div>
 
-        <!-- Essay Panel (Dynamic list of all essay questions) -->
+        <!-- Essay Panel with Full Question Prompt on Student Phone -->
         <div id="stage-essay-panel" class="hidden space-y-5">
           <div class="rounded-2xl bg-gradient-to-r from-indigo-600 to-teal-600 text-white p-4">
             <div class="text-xs font-extrabold uppercase tracking-wider text-amber-200">
               Phần Tự Luận Đoạn Văn
             </div>
             <div class="text-base sm:text-lg font-extrabold mt-0.5">
-              Hoàn thành các câu tự luận bằng đoạn văn ngắn gọn
+              Đọc câu hỏi và nhập đoạn văn trả lời ngay trên điện thoại
             </div>
             <div id="mcq-summary-pill" class="mt-2 inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-bold"></div>
           </div>
@@ -525,7 +550,7 @@
       </div>
     </section>
 
-    <!-- Student Done & Result Code + CSV Download -->
+    <!-- Student Done -->
     <section id="view-student-done" class="hidden max-w-xl mx-auto">
       <div class="rounded-3xl bg-white/95 backdrop-blur shadow-2xl p-6 sm:p-8 text-center space-y-4">
         <div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-3xl font-black">
@@ -586,10 +611,8 @@
           </div>
         </div>
 
-        <!-- 3-Tier Podium: 1 -> 2-3 -> 4-6 -->
         <div id="podium-container" class="space-y-4"></div>
 
-        <!-- Tabs: All Students & Essay Answers -->
         <div class="pt-2">
           <div class="flex gap-2 border-b border-slate-200 pb-3">
             <button id="tab-all-btn" onclick="switchBoardTab('all')" class="px-4 py-2 rounded-xl bg-indigo-600 text-white font-extrabold text-xs sm:text-sm">
@@ -638,7 +661,6 @@
   </div>
 
   <script>
-    // ==================== DEFAULT DATA ====================
     const DEFAULT_GAME_CONFIG = {
       gameTitle: "AI Quest Studio: Thử Thách Lớp Học & Kho Câu Hỏi Mở",
       classes: [
@@ -657,11 +679,57 @@
         }
       ],
       questions: [
-        { id: "q1", type: "mcq", label: "Câu 1", correctAnswer: "C", note: "Luôn kiểm chứng lại thông tin khi dùng AI thiết kế ấn phẩm học thuật." },
-        { id: "q2", type: "mcq", label: "Câu 2", correctAnswer: "C", note: "Câu lệnh hiệu quả khi hiểu đúng nhiệm vụ, bối cảnh, ràng buộc rõ ràng và mục tiêu." },
-        { id: "q3", type: "mcq", label: "Câu 3", correctAnswer: "A", note: "Vòng lặp cải thiện: Viết prompt -> Nhận kết quả -> Đánh giá -> Phát hiện điểm chưa đạt -> Cải thiện prompt -> Kết quả tốt." },
-        { id: "q4", type: "essay", label: "Câu 4", hint: "Nhập đoạn văn prompt phản hồi ngắn để yêu cầu AI sửa lỗi slogan sai và bổ sung địa chỉ cơ sở Hà Nội..." },
-        { id: "q5", type: "essay", label: "Câu 5", hint: "Nhập đoạn văn câu trả lời về người chịu trách nhiệm cuối cùng nếu poster tuyển sinh bị sai thông tin..." }
+        {
+          id: "q1",
+          type: "mcq",
+          label: "Câu 1",
+          prompt: "Nguyên tắc quan trọng nhất để tránh sai lệch khi dùng AI thiết kế ấn phẩm học thuật là gì?",
+          options: {
+            A: "Tin hoàn toàn vào AI.",
+            B: "Chỉ dùng một công cụ duy nhất.",
+            C: "Luôn kiểm chứng lại thông tin.",
+            D: "Càng tạo lại nhiều lần càng tốt."
+          },
+          correctAnswer: "C"
+        },
+        {
+          id: "q2",
+          type: "mcq",
+          label: "Câu 2",
+          prompt: "Một câu lệnh được đánh giá là hiệu quả khi nào?",
+          options: {
+            A: "Càng dài càng tốt.",
+            B: "Dùng từ ngữ phức tạp.",
+            C: "Giúp AI hiểu đúng nhiệm vụ, có đủ bối cảnh, ràng buộc rõ ràng và đáp ứng mục tiêu.",
+            D: "Chỉ cần giao lệnh trực tiếp một câu."
+          },
+          correctAnswer: "C"
+        },
+        {
+          id: "q3",
+          type: "mcq",
+          label: "Câu 3",
+          prompt: "Trình tự đúng của vòng lặp cải thiện kết quả là gì?",
+          options: {
+            A: "Viết prompt -> Nhận kết quả từ AI -> Đánh giá kết quả -> Phát hiện điểm chưa đạt -> Cải thiện prompt -> Kết quả tốt.",
+            B: "Nhận kết quả -> Bấm \"Tạo lại\" nhiều lần -> Công bố ngay.",
+            C: "Viết prompt dài -> Công bố -> Đánh giá sau cùng.",
+            D: "Đánh giá -> Viết prompt -> Công bố kết quả đầu tiên."
+          },
+          correctAnswer: "A"
+        },
+        {
+          id: "q4",
+          type: "essay",
+          label: "Câu 4",
+          prompt: "Bản thiết kế có lỗi slogan sai và thiếu địa chỉ cơ sở Hà Nội. Hãy viết một prompt phản hồi ngắn để yêu cầu AI sửa lỗi."
+        },
+        {
+          id: "q5",
+          type: "essay",
+          label: "Câu 5",
+          prompt: "Ai chịu trách nhiệm cuối cùng nếu poster tuyển sinh bị sai số hotline hoặc dùng nhầm ảnh trường khác?"
+        }
       ]
     };
 
@@ -704,7 +772,6 @@
       return `<svg viewBox="0 0 100 100" class="w-full h-full"><path d="M20 75 L25 32 Q50 10 75 32 L80 75 L65 65 L50 77 L35 65 Z" fill="${color}"/><circle cx="38" cy="44" r="6" fill="#fef08a"/><circle cx="62" cy="44" r="6" fill="#fef08a"/><circle cx="38" cy="44" r="2.5" fill="#0f172a"/><circle cx="62" cy="44" r="2.5" fill="#0f172a"/><path d="M35 58 L42 52 L50 59 L58 52 L65 58" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
     }
 
-    // ==================== AUDIO ENGINE ====================
     const AudioEngine = {
       ctx: null,
       enabled: true,
@@ -755,15 +822,15 @@
       if (AudioEngine.enabled) AudioEngine.click();
     }
 
-    // ==================== STORAGE KEYS & STATE ====================
-    const KEY_CONFIG = "ai_quest_studio_config_v1";
-    const KEY_BOARD = "ai_quest_studio_board_v1";
-    const KEY_DRAFT = "ai_quest_studio_draft_v1";
+    const KEY_CONFIG = "ai_quest_studio_config_v2";
+    const KEY_BOARD = "ai_quest_studio_board_v2";
+    const KEY_DRAFT = "ai_quest_studio_draft_v2";
 
     let appConfig = structuredClone(DEFAULT_GAME_CONFIG);
     let currentClassId = DEFAULT_GAME_CONFIG.classes[0].id;
-    let calledByClass = {}; // { [classId]: string[] }
+    let calledByClass = {};
     let submissions = [];
+    let projectedQuestionIdx = 0;
 
     let roomCode = "";
     let selectedAvatar = "cat";
@@ -776,8 +843,8 @@
     let mcqStartTime = 0;
     let mcqElapsedMs = 0;
     let currentMcqIdx = 0;
-    let mcqAnswers = {}; // { [qId]: "A" }
-    let essayAnswers = {}; // { [qId]: "text" }
+    let mcqAnswers = {};
+    let essayAnswers = {};
     let timerInterval = null;
     let isAnsweringLocked = false;
 
@@ -805,6 +872,7 @@
         calledByClass
       }));
       updateHostQuestionSummary();
+      renderProjector();
     }
 
     function saveSubmissions() {
@@ -838,7 +906,55 @@
       return url.toString();
     }
 
-    // ==================== CLASS ROSTER MANAGEMENT ====================
+    // ==================== HOST QUESTION PROJECTOR ====================
+    function toggleStageProjector() {
+      AudioEngine.click();
+      const box = document.getElementById("host-question-projector");
+      box.classList.remove("hidden");
+      renderProjector();
+      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function changeProjectedQuestion(delta) {
+      if (appConfig.questions.length === 0) return;
+      AudioEngine.click();
+      projectedQuestionIdx = (projectedQuestionIdx + delta + appConfig.questions.length) % appConfig.questions.length;
+      renderProjector();
+    }
+
+    function renderProjector() {
+      const badge = document.getElementById("proj-q-badge");
+      const promptEl = document.getElementById("proj-q-prompt");
+      const optsEl = document.getElementById("proj-q-options");
+      if (!badge || !promptEl || !optsEl) return;
+
+      if (appConfig.questions.length === 0) {
+        badge.textContent = "CHƯA CÓ CÂU HỎI";
+        promptEl.textContent = "Hãy thêm câu hỏi ở mục Kho Câu Hỏi bên dưới.";
+        optsEl.innerHTML = "";
+        return;
+      }
+
+      if (projectedQuestionIdx >= appConfig.questions.length) projectedQuestionIdx = 0;
+      const q = appConfig.questions[projectedQuestionIdx];
+      badge.textContent = `MÀN HÌNH CHIẾU CÂU HỎI • ${q.label} (${projectedQuestionIdx + 1}/${appConfig.questions.length})`;
+      promptEl.textContent = q.prompt || q.label;
+
+      if (q.type === "mcq" && q.options) {
+        const letters = ["A", "B", "C", "D"];
+        optsEl.className = "grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm sm:text-base font-bold";
+        optsEl.innerHTML = letters.map(l => `
+          <div class="rounded-2xl bg-white/10 border border-white/20 p-3.5">
+            <span class="text-amber-300 font-black mr-1.5">${l}.</span>
+            <span>${escapeHtml(q.options[l] || "")}</span>
+          </div>`).join("");
+      } else {
+        optsEl.className = "rounded-2xl bg-teal-500/20 border border-teal-300/40 p-4 text-sm sm:text-base font-semibold text-teal-100";
+        optsEl.innerHTML = "✍️ Câu hỏi tự luận đoạn văn — Sinh viên đọc câu hỏi và nhập câu trả lời trực tiếp trên điện thoại.";
+      }
+    }
+
+    // ==================== CLASS ROSTER ====================
     function getCurrentClass() {
       return appConfig.classes.find(c => c.id === currentClassId) || appConfig.classes[0];
     }
@@ -848,7 +964,6 @@
       if (!sel) return;
       sel.innerHTML = appConfig.classes.map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join("");
       sel.value = currentClassId;
-
       const cur = getCurrentClass();
       document.getElementById("class-students-textarea").value = (cur.students || []).join("\n");
     }
@@ -926,7 +1041,7 @@
       }
       const noRepeat = document.getElementById("no-repeat-call-checkbox").checked;
       const called = calledByClass[currentClassId] || [];
-      let pool = noRepeat ? list.filter(s => !called.includes(s)) : list;
+      const pool = noRepeat ? list.filter(s => !called.includes(s)) : list;
 
       if (pool.length === 0) {
         alert("Đã gọi hết danh sách lớp! Bấm 'Đặt lại lượt đã gọi' nếu muốn gọi lại từ đầu.");
@@ -936,38 +1051,51 @@
       AudioEngine.correct();
       const chosen = pool[Math.floor(Math.random() * pool.length)];
       if (!calledByClass[currentClassId]) calledByClass[currentClassId] = [];
-      if (!calledByClass[currentClassId].includes(chosen)) {
-        calledByClass[currentClassId].push(chosen);
-      }
+      if (!calledByClass[currentClassId].includes(chosen)) calledByClass[currentClassId].push(chosen);
       document.getElementById("picked-student-display").textContent = chosen;
       saveConfig();
     }
 
     // ==================== UNLIMITED QUESTION BANK ====================
-    function toggleNewQAnswerField() {
-      const type = document.getElementById("new-q-type").value;
-      document.getElementById("new-q-ans-wrap").classList.toggle("hidden", type !== "mcq");
+    function toggleNewQFields() {
+      const isMcq = document.getElementById("new-q-type").value === "mcq";
+      document.getElementById("new-q-ans-wrap").classList.toggle("hidden", !isMcq);
+      document.getElementById("new-q-options-wrap").classList.toggle("hidden", !isMcq);
     }
 
     function addQuestionItem() {
       const nextNum = appConfig.questions.length + 1;
       const label = (document.getElementById("new-q-label").value || "").trim() || `Câu ${nextNum}`;
       const type = document.getElementById("new-q-type").value;
-      const correctAnswer = document.getElementById("new-q-correct").value;
-      const note = (document.getElementById("new-q-note").value || "").trim();
+      const promptText = (document.getElementById("new-q-prompt").value || "").trim() || `${label}: Hãy trả lời câu hỏi.`;
 
-      AudioEngine.correct();
-      appConfig.questions.push({
+      const item = {
         id: "q_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
         type,
         label,
-        correctAnswer: type === "mcq" ? correctAnswer : undefined,
-        note: type === "mcq" ? note : undefined,
-        hint: type === "essay" ? (note || `Nhập câu trả lời đoạn văn cho ${label}...`) : undefined
-      });
+        prompt: promptText
+      };
+
+      if (type === "mcq") {
+        item.correctAnswer = document.getElementById("new-q-correct").value;
+        item.options = {
+          A: (document.getElementById("new-q-opt-a").value || "").trim() || "Phương án A",
+          B: (document.getElementById("new-q-opt-b").value || "").trim() || "Phương án B",
+          C: (document.getElementById("new-q-opt-c").value || "").trim() || "Phương án C",
+          D: (document.getElementById("new-q-opt-d").value || "").trim() || "Phương án D"
+        };
+      }
+
+      AudioEngine.correct();
+      appConfig.questions.push(item);
 
       document.getElementById("new-q-label").value = "";
-      document.getElementById("new-q-note").value = "";
+      document.getElementById("new-q-prompt").value = "";
+      document.getElementById("new-q-opt-a").value = "";
+      document.getElementById("new-q-opt-b").value = "";
+      document.getElementById("new-q-opt-c").value = "";
+      document.getElementById("new-q-opt-d").value = "";
+
       renderQuestionsList();
       saveConfig();
     }
@@ -997,6 +1125,7 @@
       if (!confirm("Khôi phục lại bộ câu hỏi mẫu ban đầu?")) return;
       AudioEngine.click();
       appConfig.questions = structuredClone(DEFAULT_GAME_CONFIG.questions);
+      projectedQuestionIdx = 0;
       renderQuestionsList();
       saveConfig();
     }
@@ -1017,9 +1146,10 @@
                 <span class="font-black text-slate-900 text-xs sm:text-sm">${escapeHtml(q.label)}</span>
                 ${badge}
               </div>
-              <div class="text-xs text-slate-500 truncate mt-0.5">${escapeHtml(q.note || q.hint || "Không có ghi chú")}</div>
+              <div class="text-xs text-slate-600 truncate mt-0.5">${escapeHtml(q.prompt || "")}</div>
             </div>
             <div class="flex items-center gap-1 shrink-0">
+              <button onclick="projectedQuestionIdx = ${idx}; renderProjector();" title="Chiếu câu này" class="px-2 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-extrabold">Chiếu</button>
               <button onclick="moveQuestionItem(${idx}, -1)" title="Lên" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold">↑</button>
               <button onclick="moveQuestionItem(${idx}, 1)" title="Xuống" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold">↓</button>
               <button onclick="deleteQuestionItem('${q.id}')" title="Xóa" class="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-bold">✕</button>
@@ -1042,7 +1172,7 @@
       if (eEl) eEl.textContent = essayNum;
     }
 
-    // ==================== HOST LOBBY & IMPORT CODES ====================
+    // ==================== HOST LOBBY & IMPORT ====================
     function openHostLobby() {
       AudioEngine.click();
       const params = new URLSearchParams(window.location.search);
@@ -1062,6 +1192,7 @@
         correctLevel: QRCode.CorrectLevel.M
       });
 
+      renderProjector();
       renderClassUI();
       renderQuestionsList();
       renderHostRoster();
@@ -1198,7 +1329,7 @@
       `).join("");
     }
 
-    // ==================== STUDENT FLOW & AUTO DRAFT ====================
+    // ==================== STUDENT FLOW & QUESTION RENDERING ON PHONE ====================
     function goStudentJoin(prefillRoom = "") {
       AudioEngine.click();
       const code = (prefillRoom || document.getElementById("landing-room-code").value || "").trim().toUpperCase();
@@ -1277,6 +1408,7 @@
 
       if (draft.stage === "essay" || currentMcqIdx >= mcqList.length) {
         showEssayStage();
+        showView("view-student-play");
       } else {
         document.getElementById("stage-mcq-panel").classList.remove("hidden");
         document.getElementById("stage-essay-panel").classList.add("hidden");
@@ -1354,6 +1486,13 @@
       const q = mcqList[currentMcqIdx];
       document.getElementById("play-stage-badge").textContent = `Trắc nghiệm • ${currentMcqIdx + 1} / ${mcqList.length}`;
       document.getElementById("mcq-question-num").textContent = `${q.label} (${currentMcqIdx + 1}/${mcqList.length})`;
+      document.getElementById("stu-mcq-prompt").textContent = q.prompt || q.label;
+
+      const opts = q.options || {};
+      document.getElementById("stu-mcq-options-text").innerHTML = ["A", "B", "C", "D"]
+        .map(l => `<div><strong class="text-amber-300">${l}.</strong> ${escapeHtml(opts[l] || "")}</div>`)
+        .join("");
+
       document.querySelectorAll(".mcq-btn").forEach(btn => (btn.disabled = false));
     }
 
@@ -1430,13 +1569,16 @@
         wrap.innerHTML = essayList.map(q => {
           const val = essayAnswers[q.id] || "";
           return `
-            <div class="rounded-2xl border-2 border-slate-200 bg-slate-50/80 p-4 space-y-2">
+            <div class="rounded-2xl border-2 border-slate-200 bg-slate-50/80 p-4 space-y-2.5">
               <div class="flex items-center justify-between">
-                <label for="essay_inp_${q.id}" class="font-black text-slate-900 text-base">${escapeHtml(q.label)}</label>
+                <label for="essay_inp_${q.id}" class="font-black text-indigo-950 text-base">${escapeHtml(q.label)}</label>
                 <span id="essay_cnt_${q.id}" class="text-xs font-bold text-slate-500">${val.length} ký tự</span>
               </div>
+              <p class="text-xs sm:text-sm font-bold text-slate-800 bg-indigo-50/80 border border-indigo-100 rounded-xl p-3">
+                ${escapeHtml(q.prompt || "")}
+              </p>
               <textarea id="essay_inp_${q.id}" rows="3" oninput="onDynamicEssayChange('${q.id}')"
-                placeholder="${escapeHtml(q.hint || "Nhập câu trả lời đoạn văn...")}"
+                placeholder="Nhập câu trả lời đoạn văn của bạn..."
                 class="w-full p-3.5 rounded-xl border-2 border-slate-200 bg-white text-sm sm:text-base text-slate-800 focus:outline-none focus:border-indigo-500">${escapeHtml(val)}</textarea>
             </div>`;
         }).join("");
@@ -1527,7 +1669,7 @@
       URL.revokeObjectURL(url);
     }
 
-    // ==================== VINH DANH & BẢNG XẾP HẠNG ====================
+    // ==================== LEADERBOARD & EXPORT ====================
     function computeHonoredList(list) {
       return list
         .filter(p => p.isPerfectMcq && typeof p.mcqTimeSec === "number")
@@ -1786,7 +1928,6 @@
       });
     }
 
-    // Boot
     loadAllState();
     initCharacterPickers();
     refreshDraftBanner();
